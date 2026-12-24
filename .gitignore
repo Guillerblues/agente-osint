@@ -1,0 +1,10 @@
+# Tus fotos, investigaciones y exámenes: nunca se suben
+/fotos/
+/expedientes/
+/examen/
+
+__pycache__/
+.venv/
+.env
+.DS_Store
+Thumbs.db
