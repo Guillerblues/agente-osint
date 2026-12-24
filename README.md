@@ -27,8 +27,8 @@ pip install -r requirements.txt
 python app/osint.py --help
 ```
 
-Crea aquí una carpeta `fotos` y guarda en ella la tuya. Git la ignora, así que no se sube si compartes el proyecto. Después abre esta
-carpeta con tu asistente y pídele:
+Crea aquí una carpeta `fotos` y guarda en ella la tuya, en JPEG o PNG. Las HEIC de iPhone hay que exportarlas antes a JPEG. Git ignora esa
+carpeta, así que no se sube si compartes el proyecto. Después abre el proyecto con tu asistente y pídele:
 
 > Investiga fotos/mi-foto.jpg: ¿dónde se hizo y desde qué punto?
 

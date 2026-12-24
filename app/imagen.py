@@ -5,6 +5,7 @@ from PIL import ExifTags, Image, ImageOps, UnidentifiedImageError
 
 from expediente import ErrorUso
 
+LADO_COPIA = 1600  # Lado mayor, en píxeles, de la copia que mira el modelo
 FECHAS = ("DateTimeOriginal", "OffsetTimeOriginal", "DateTimeDigitized", "DateTime")
 
 
@@ -115,7 +116,7 @@ def tamano(ruta):
     return orientada(ruta).size
 
 
-def derivar(origen, destino, caja=None, lado_max=1600):
+def derivar(origen, destino, caja=None, lado_max=LADO_COPIA):
     """Copia sin metadatos, con la orientación aplicada y, si se pide, recortada."""
     img = ImageOps.exif_transpose(_abrir(origen)).convert("RGB")
     if caja:

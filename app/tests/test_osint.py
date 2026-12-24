@@ -1198,7 +1198,21 @@ class Afinar(Cumbres):
     def test_avisa_de_una_pista_mal_reconocida(self):
         self.caso()
         t = self.afinar("--radio", "40", "--conocido", self.conocido(900, 80, 60), "--conocido", self.conocido(900, 104))
-        self.assertIn("no encaja", t)
+        self.assertIn("no encaja punto conocido 1: falla más de 12 píxeles", " ".join(t.split()))
+
+    def test_el_tamano_de_la_foto_no_cambia_el_punto(self):
+        import afinar
+        self.assertEqual([afinar.admite(*x) for x in ((750, 750), (1600, 1066), (2400, 3200))], [12, 12, 24])
+        sitios = []
+        for k in (1, 10):       # Los mismos datos en una foto de 400 píxeles y en otra de 4000
+            linea = [[k * float(v) for v in p.split(",")] for p in self.linea().split()]
+            conocidos = []
+            for c in (self.conocido(300, 80), self.conocido(500, 104)):
+                pixel, sitio = c.split(": ")
+                conocidos.append((*(k * float(v) for v in pixel.split(",")), *map(float, sitio.split(","))))
+            b = self.c.Buscador(self.rel, 400 * k, 200 * k, linea, conocidos)
+            sitios.append(afinar.afinar(afinar.Afinador(b), *self.real, 70)["mejor"])
+        self.assertLess(self.c._separacion(self.rel, *sitios), 15)
 
     def test_rechaza_lo_que_no_sirve_para_afinar(self):
         self.caso()

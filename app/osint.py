@@ -514,9 +514,11 @@ def afinar_punto(a):
         f"{n} {v:.0f}" for n, v in zip(["cumbres", *d.pistas], m["partes"])) + ".")
     for x in s["casos"]:
         print(f"- {x['prueba']}: el mejor se mueve {x['se_mueve']:.0f} m y hay puntos posibles hasta a {x['alcance']:.0f} m")
-    malas = [n for n, v in zip(["cumbres", *d.pistas], m["partes"]) if v > 3 * cumbres.TRAZO]
+    tope = afinar.admite(ancho, alto)
+    malas = [n for n, v in zip(["cumbres", *d.pistas], m["partes"]) if v > tope]
     if malas:
-        print(f"Aviso: no encaja {', '.join(malas)}. Revisa si está mal reconocido o mal trazado.")
+        print(f"Aviso: no encaja {', '.join(malas)}: falla más de {tope:.0f} píxeles, el triple de lo normal al trazar a ojo. "
+              "Revisa si está mal reconocido o mal trazado.")
     _avisar_alcance(cumbres.alcance(relieve, m))
     if s["borde"] and not d.pistas:
         print(f"Margen: más de {s['margen']} m. Con la línea de cumbres sola no se puede cerrar, aunque subas --radio: "

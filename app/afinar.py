@@ -6,6 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 import cumbres as c
 import numpy as np
 from expediente import ErrorUso
+from imagen import LADO_COPIA
 from PIL import Image, ImageDraw, ImageFont
 
 CELDAS = 12          # Pasos de la malla desde el centro hasta el borde
@@ -16,6 +17,11 @@ SUELO = 2.5          # Metros de error del relieve y de la altura de la cámara.
 def fiable(f, d):
     """Cuánto cuenta un píxel de fallo según lo lejos que esté lo que se mira."""
     return c.TRAZO / np.hypot(c.TRAZO, f * SUELO / np.maximum(d, 1))
+
+
+def admite(ancho, alto):
+    """Píxeles que puede fallar una pista bien reconocida. En una foto grande son más: se traza sobre la copia reducida."""
+    return 3 * c.TRAZO * max(1, max(ancho, alto) / LADO_COPIA)
 
 
 class Afinador:
