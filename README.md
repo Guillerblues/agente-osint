@@ -1,4 +1,4 @@
-# Agente OSINT
+# GeoTrace
 
 Un método, unas herramientas y un informe para que un modelo de IA averigüe **dónde se hizo una foto** y lo demuestre.
 
